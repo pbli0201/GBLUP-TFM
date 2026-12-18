@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gblup-tfm"
+version = "1.0.0"
+description = "Nested genomic prediction with GBLUP and frozen tabular foundation models"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.26,<2", "scipy>=1.13,<1.15", "threadpoolctl>=3.5"]
+
+[project.optional-dependencies]
+ml = [
+    "numpy==1.26.4", "scipy==1.14.1", "scikit-learn==1.5.1", "lightgbm==4.7.0",
+]
+screen = [
+    "numpy==1.26.4", "scipy==1.14.1", "scikit-learn==1.6.1", "skglm==0.5", "numba==0.61.2",
+]
+pfn = [
+    "numpy==1.26.4", "scipy==1.14.1", "pandas==2.2.3", "tabpfn==10.3.0",
+    "torch==2.5.1", "scikit-learn==1.5.1", "skrub==0.10.1", "einops==0.8.2",
+]
+icl = [
+    "numpy==1.26.4", "scipy==1.14.1", "pandas==2.2.3", "tabicl==2.2.1",
+    "torch==2.5.1", "scikit-learn==1.5.1", "einops==0.8.1",
+]
+
+[tool.setuptools]
+packages = ["gblup_tfm"]
+
+[tool.setuptools.package-data]
+gblup_tfm = ["study_seeds.json"]
+
+[tool.black]
+line-length = 100
